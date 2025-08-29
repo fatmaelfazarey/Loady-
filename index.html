@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loady - 10 CSS Loading Animations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #e74c3c;
+            --background-color: #f8f9fa;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --gray-light: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--background-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .color-controls {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 0 auto 30px;
+            max-width: 800px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-control label {
+            font-weight: 500;
+        }
+
+        .color-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        input[type="color"] {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: none;
+        }
+        
+        .animations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .animation-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .animation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .animation-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .animation-desc {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .animation-container {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        /* Spinning Circle */
+        .spinning-circle {
+            width: 70px;
+            height: 70px;
+            border: 5px solid var(--gray-light);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Bouncing Dots */
+        .bouncing-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 5px;
+        }
+        
+        .dot-1 {
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+        
+        .dot-2 {
+            animation: bounce 1.2s infinite ease-in-out;
+            animation-delay: 0.2s;
+        }
+        
+        .dot-3 {
+            animation: bounce 1.2s infinite ease-in-out;
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+        
+        /* Pulsating Ring */
+        .pulsating-ring {
+            width: 70px;
+            height: 70px;
+            border: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.1); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            width: 200px;
+            height: 20px;
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 30%;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            animation: progress 2s infinite ease-in-out;
+        }
+        
+        @keyframes progress {
+            0% { width: 30%; }
+            50% { width: 80%; }
+            100% { width: 30%; }
+        }
+        
+        /* Fading Circles */
+        .fading-circles {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .fade-circle {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 8px;
+        }
+        
+        .fade-circle-1 {
+            animation: fade 1.5s infinite ease-in-out;
+        }
+        
+        .fade-circle-2 {
+            animation: fade 1.5s infinite ease-in-out;
+            animation-delay: 0.3s;
+        }
+        
+        .fade-circle-3 {
+            animation: fade 1.5s infinite ease-in-out;
+            animation-delay: 0.6s;
+        }
+        
+        .fade-circle-4 {
+            animation: fade 1.5s infinite ease-in-out;
+            animation-delay: 0.9s;
+        }
+        
+        @keyframes fade {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Rotating Squares */
+        .rotating-squares {
+            width: 70px;
+            height: 70px;
+            position: relative;
+        }
+        
+        .square {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        .square-1 {
+            top: 0;
+            left: 0;
+            animation: rotate-square 2s infinite;
+        }
+        
+        .square-2 {
+            top: 0;
+            right: 0;
+            animation: rotate-square 2s infinite;
+            animation-delay: 0.5s;
+        }
+        
+        .square-3 {
+            bottom: 0;
+            right: 0;
+            animation: rotate-square 2s infinite;
+            animation-delay: 1s;
+        }
+        
+        .square-4 {
+            bottom: 0;
+            left: 0;
+            animation: rotate-square 2s infinite;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes rotate-square {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(90deg); opacity: 1; }
+            50% { transform: rotate(180deg); }
+            75% { transform: rotate(270deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Waving Dots */
+        .waving-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+        }
+        
+        .wave-dot {
+            width: 15px;
+            height: 15px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 4px;
+        }
+        
+        .wave-dot-1 {
+            animation: wave 1.5s infinite ease-in-out;
+            animation-delay: 0.1s;
+        }
+        
+        .wave-dot-2 {
+            animation: wave 1.5s infinite ease-in-out;
+            animation-delay: 0.2s;
+        }
+        
+        .wave-dot-3 {
+            animation: wave 1.5s infinite ease-in-out;
+            animation-delay: 0.3s;
+        }
+        
+        .wave-dot-4 {
+            animation: wave 1.5s infinite ease-in-out;
+            animation-delay: 0.4s;
+        }
+        
+        .wave-dot-5 {
+            animation: wave 1.5s infinite ease-in-out;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Flipping Card */
+        .flipping-card {
+            width: 60px;
+            height: 60px;
+            perspective: 1000px;
+        }
+        
+        .flipper {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: flip 2s infinite ease-in-out;
+        }
+        
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .front {
+            background: var(--primary-color);
+        }
+        
+        .back {
+            background: var(--secondary-color);
+            transform: rotateY(180deg);
+        }
+        
+        @keyframes flip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        /* Pulsing Dots */
+        .pulsing-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .pulse-dot {
+            width: 25px;
+            height: 25px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 6px;
+            animation: pulse-dot 1.5s infinite ease-in-out;
+        }
+        
+        .pulse-dot-1 {
+            animation-delay: 0s;
+        }
+        
+        .pulse-dot-2 {
+            animation-delay: 0.2s;
+        }
+        
+        .pulse-dot-3 {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+        }
+        
+        /* Circle Progress */
+        .circle-progress {
+            width: 70px;
+            height: 70px;
+            position: relative;
+        }
+        
+        .circle-progress-bg {
+            width: 100%;
+            height: 100%;
+            border: 5px solid var(--gray-light);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .circle-progress-fill {
+            width: 100%;
+            height: 100%;
+            border: 5px solid transparent;
+            border-top: 5px solid var(--primary-color);
+            border-right: 5px solid var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            animation: circle-progress-anim 1.5s infinite linear;
+        }
+        
+        @keyframes circle-progress-anim {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Chasing Dots */
+        .chasing-dots {
+            width: 70px;
+            height: 70px;
+            position: relative;
+            animation: rotate-dots 2s infinite linear;
+        }
+        
+        .chasing-dot {
+            width: 15px;
+            height: 15px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .chasing-dot-1 {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .chasing-dot-2 {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @keyframes rotate-dots {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #7f8c8d;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .animations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .color-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Loady</h1>
+            <p class="tagline">A lightweight CSS library for beautiful loading animations</p>
+            
+            <div class="color-controls">
+                <div class="color-control">
+                    <label for="primaryColor">Primary Color:</label>
+                    <span class="color-preview" style="background: var(--primary-color)"></span>
+                    <input type="color" id="primaryColor" value="#3498db">
+                </div>
+                
+                <div class="color-control">
+                    <label for="secondaryColor">Secondary Color:</label>
+                    <span class="color-preview" style="background: var(--secondary-color)"></span>
+                    <input type="color" id="secondaryColor" value="#e74c3c">
+                </div>
+                
+                <div class="color-control">
+                    <label for="bgColor">Background:</label>
+                    <span class="color-preview" style="background: var(--background-color)"></span>
+                    <input type="color" id="bgColor" value="#f8f9fa">
+                </div>
+                
+                <div class="color-control">
+                    <label for="textColor">Text:</label>
+                    <span class="color-preview" style="background: var(--text-color)"></span>
+                    <input type="color" id="textColor" value="#2c3e50">
+                </div>
+            </div>
+        </header>
+        
+        <div class="animations-grid">
+            <!-- Spinning Circle -->
+            <div class="animation-card">
+                <h2 class="animation-title">Spinning Circle</h2>
+                <p class="animation-desc">A smooth, continuously rotating circle animation perfect for lightweight loading indicators.</p>
+                
+                <div class="animation-container">
+                    <div class="spinning-circle"></div>
+                </div>
+            </div>
+            
+            <!-- Bouncing Dots -->
+            <div class="animation-card">
+                <h2 class="animation-title">Bouncing Dots</h2>
+                <p class="animation-desc">Playful bouncing dots that create a rhythmic loading pattern with delayed animations.</p>
+                
+                <div class="animation-container">
+                    <div class="bouncing-dots">
+                        <div class="dot dot-1"></div>
+                        <div class="dot dot-2"></div>
+                        <div class="dot dot-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pulsating Ring -->
+            <div class="animation-card">
+                <h2 class="animation-title">Pulsating Ring</h2>
+                <p class="animation-desc">A subtle pulsing effect that expands and fades out, creating a modern loading indicator.</p>
+                
+                <div class="animation-container">
+                    <div class="pulsating-ring"></div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="animation-card">
+                <h2 class="animation-title">Progress Bar</h2>
+                <p class="animation-desc">A smooth loading bar that expands and contracts, ideal for showing progress estimation.</p>
+                
+                <div class="animation-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fading Circles -->
+            <div class="animation-card">
+                <h2 class="animation-title">Fading Circles</h2>
+                <p class="animation-desc">A sequence of circles that fade in and out with a scaling effect, creating a wave-like pattern.</p>
+                
+                <div class="animation-container">
+                    <div class="fading-circles">
+                        <div class="fade-circle fade-circle-1"></div>
+                        <div class="fade-circle fade-circle-2"></div>
+                        <div class="fade-circle fade-circle-3"></div>
+                        <div class="fade-circle fade-circle-4"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rotating Squares -->
+            <div class="animation-card">
+                <h2 class="animation-title">Rotating Squares</h2>
+                <p class="animation-desc">A set of squares that rotate sequentially, creating an interesting geometric pattern.</p>
+                
+                <div class="animation-container">
+                    <div class="rotating-squares">
+                        <div class="square square-1"></div>
+                        <div class="square square-2"></div>
+                        <div class="square square-3"></div>
+                        <div class="square square-4"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Waving Dots -->
+            <div class="animation-card">
+                <h2 class="animation-title">Waving Dots</h2>
+                <p class="animation-desc">A wave-like animation where dots move up and down in sequence, creating a smooth motion effect.</p>
+                
+                <div class="animation-container">
+                    <div class="waving-dots">
+                        <div class="wave-dot wave-dot-1"></div>
+                        <div class="wave-dot wave-dot-2"></div>
+                        <div class="wave-dot wave-dot-3"></div>
+                        <div class="wave-dot wave-dot-4"></div>
+                        <div class="wave-dot wave-dot-5"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flipping Card -->
+            <div class="animation-card">
+                <h2 class="animation-title">Flipping Card</h2>
+                <p class="animation-desc">A card that flips continuously, showing different colors on each side for a playful effect.</p>
+                
+                <div class="animation-container">
+                    <div class="flipping-card">
+                        <div class="flipper">
+                            <div class="front"></div>
+                            <div class="back"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pulsing Dots -->
+            <div class="animation-card">
+                <h2 class="animation-title">Pulsing Dots</h2>
+                <p class="animation-desc">Dots that pulse in and out with a scaling effect, creating a rhythmic breathing pattern.</p>
+                
+                <div class="animation-container">
+                    <div class="pulsing-dots">
+                        <div class="pulse-dot pulse-dot-1"></div>
+                        <div class="pulse-dot pulse-dot-2"></div>
+                        <div class="pulse-dot pulse-dot-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Circle Progress -->
+            <div class="animation-card">
+                <h2 class="animation-title">Circle Progress</h2>
+                <p class="animation-desc">A circular progress indicator that spins continuously, giving a sense of ongoing activity.</p>
+                
+                <div class="animation-container">
+                    <div class="circle-progress">
+                        <div class="circle-progress-bg"></div>
+                        <div class="circle-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Loady &copy; 2023 - A fictional CSS loading animation library</p>
+        </footer>
+    </div>
+
+    <script>
+        // Color customization functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const primaryColorInput = document.getElementById('primaryColor');
+            const secondaryColorInput = document.getElementById('secondaryColor');
+            const bgColorInput = document.getElementById('bgColor');
+            const textColorInput = document.getElementById('textColor');
+            
+            function updateColorVariable(variableName, value) {
+                document.documentElement.style.setProperty(variableName, value);
+                
+                // Update the color preview
+                const previews = document.querySelectorAll('.color-preview');
+                previews.forEach(preview => {
+                    if (preview.style.backgroundColor === variableName) {
+                        preview.style.backgroundColor = value;
+                    }
+                });
+            }
+            
+            primaryColorInput.addEventListener('input', function() {
+                updateColorVariable('--primary-color', this.value);
+            });
+            
+            secondaryColorInput.addEventListener('input', function() {
+                updateColorVariable('--secondary-color', this.value);
+            });
+            
+            bgColorInput.addEventListener('input', function() {
+                updateColorVariable('--background-color', this.value);
+            });
+            
+            textColorInput.addEventListener('input', function() {
+                updateColorVariable('--text-color', this.value);
+            });
+        });
+    </script>
+</body>
+</html>
